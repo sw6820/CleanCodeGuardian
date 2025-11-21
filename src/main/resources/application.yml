@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: clean-code-guardian
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: llama3
+          temperature: 0.3
+
+logging:
+  level:
+    org.springframework.ai: INFO
