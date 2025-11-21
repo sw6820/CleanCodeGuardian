@@ -26,7 +26,7 @@ public class OutputView {
 
     public void printAnalyzingMessage(String fileName) {
         System.out.println();
-        System.out.println("[분석 중...] 🤖 로컬 모델이 코드를 꼼꼼히 살펴보고 있습니다...");
+        System.out.println("[분석 중...] 로컬 모델이 코드를 꼼꼼히 살펴보고 있습니다...");
         System.out.println("(약 5~10초 소요 예상)");
         System.out.println();
     }
