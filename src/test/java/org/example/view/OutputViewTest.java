@@ -36,7 +36,7 @@ class OutputViewTest {
         ByteArrayOutputStream output = new ByteArrayOutputStream();
         System.setOut(new PrintStream(output));
 
-        Violation violation = new Violation(10, "INDENT_DEPTH", "indent depth 초과", "중첩 줄이기");
+        Violation violation = new Violation("10", "INDENT_DEPTH", "indent depth 초과", "중첩 줄이기");
         ReviewResult result = new ReviewResult(85, List.of(violation));
 
         OutputView outputView = new OutputView();
