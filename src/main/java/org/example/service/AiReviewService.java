@@ -29,6 +29,12 @@ public class AiReviewService {
             5. else 예약어: 가능한 사용하지 않고 early return 사용
             6. 예외 처리: IllegalArgumentException 등 적절한 예외 사용
 
+            **중요**: 응답은 반드시 올바른 JSON 형식이어야 합니다:
+            - lineNumber는 반드시 문자열로 감싸세요: "15" 또는 "10-15"  
+            - 범위 표시시 반드시 따옴표 사용: "lineNumber": "34-44"
+            - null 값은 빈 문자열 사용: "lineNumber": ""
+            - None, undefined 등 사용 금지
+
             {format}
             """;
 
@@ -74,8 +80,26 @@ public class AiReviewService {
     }
 
     private ReviewResult parseResponse(String response) {
-        AiReviewResponse aiResponse = outputConverter.convert(response);
+        // Preprocess the response to fix common JSON issues
+        String cleanedResponse = cleanJsonResponse(response);
+        AiReviewResponse aiResponse = outputConverter.convert(cleanedResponse);
         return new ReviewResult(aiResponse.getScore(), aiResponse.getViolations());
+    }
+
+    private String cleanJsonResponse(String response) {
+        // Fix unquoted line number ranges like "lineNumber": 34-44 -> "lineNumber": "34-44"
+        response = response.replaceAll("\"lineNumber\":\\s*(\\d+-\\d+)", "\"lineNumber\": \"$1\"");
+        
+        // Fix None values -> empty string
+        response = response.replaceAll("\"lineNumber\":\\s*None", "\"lineNumber\": \"\"");
+        
+        // Fix null without quotes -> empty string  
+        response = response.replaceAll("\"lineNumber\":\\s*null", "\"lineNumber\": \"\"");
+        
+        // Fix suggestion null values -> meaningful text
+        response = response.replaceAll("\"suggestion\":\\s*null", "\"suggestion\": \"코드 개선이 필요합니다\"");
+        
+        return response;
     }
 
     public static class AiReviewResponse {
