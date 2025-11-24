@@ -15,7 +15,7 @@ class ReviewResultTest {
     @DisplayName("정상적인 점수와 위반 사항으로 ReviewResult를 생성한다")
     void createReviewResult() {
         List<Violation> violations = List.of(
-                new Violation(10, "INDENT_DEPTH", "indent depth 초과", "중첩을 줄이세요")
+                new Violation("10", "INDENT_DEPTH", "indent depth 초과", "중첩을 줄이세요")
         );
 
         ReviewResult result = new ReviewResult(85, violations);
@@ -58,7 +58,7 @@ class ReviewResultTest {
         List<Violation> violations = result.getViolations();
 
         assertThatThrownBy(() -> violations.add(
-                new Violation(1, "TEST", "test", "test")
+                new Violation("1", "TEST", "test", "test")
         )).isInstanceOf(UnsupportedOperationException.class);
     }
 }
