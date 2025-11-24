@@ -1,7 +1,7 @@
 package org.example.domain;
 
 public class Violation {
-    private int lineNumber;
+    private String lineNumber;
     private String type;
     private String description;
     private String suggestion;
@@ -9,18 +9,18 @@ public class Violation {
     public Violation() {
     }
 
-    public Violation(int lineNumber, String type, String description, String suggestion) {
+    public Violation(String lineNumber, String type, String description, String suggestion) {
         this.lineNumber = lineNumber;
         this.type = type;
         this.description = description;
         this.suggestion = suggestion;
     }
 
-    public int getLineNumber() {
+    public String getLineNumber() {
         return lineNumber;
     }
 
-    public void setLineNumber(int lineNumber) {
+    public void setLineNumber(String lineNumber) {
         this.lineNumber = lineNumber;
     }
 
