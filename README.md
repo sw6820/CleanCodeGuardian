@@ -264,5 +264,5 @@ Spring AI와 로컬 LLM(Ollama)을 활용하여 Java 코드를 분석하고, 우
 
 ```
 ./gradlew clean build
-java -jar build/libs/clean-code-guardian.jar
+java -jar build/libs/CleanCodeGuardian-1.0-SNAPSHOT.jar
 ```
